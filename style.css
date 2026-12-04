@@ -1,0 +1,153 @@
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  overflow: hidden;
+  background-color: black;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ---------- ORIGINAL DIV LAYOUT ---------- */
+.collem-s {
+  width: 20%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.collem-b {
+  width: 60%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.block {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.top-mid {
+  height: 75%;
+  display: flex;
+  min-height: 0;
+}
+
+.top-block {
+  flex: 1;
+  min-width: 0;
+}
+
+.low-mid {
+  height: 25%;
+  min-height: 0;
+}
+
+/* ---------- COLORS FOR TESTING ---------- */
+/* Uncomment these while checking the div layout. */
+/*
+.purple { background-color: purple; }
+.red { background-color: red; }
+.yellow { background-color: yellow; }
+.green { background-color: green; }
+.orange { background-color: orange; }
+.gold { background-color: gold; }
+.light-grey { background-color: lightgrey; }
+*/
+
+/* ---------- GO HERE BUTTON ---------- */
+/* A div only shows this image when JavaScript adds "clickable". */
+.clickable {
+  cursor: pointer;
+  background-image: url("images/Untitled_Artwork_1-Photoroom.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 10vw;
+}
+
+/* Door markers sit slightly lower inside the top row. */
+.top-block.clickable {
+  background-position: 50% 65%;
+}
+
+/* ---------- BACK BUTTON ---------- */
+#bottom.clickable {
+  background-image: url("images/Untitled_Artwork-Photoroom.png");
+  background-position: center;
+  background-size: 120% 120%;
+}
+
+.clickable:hover {
+  filter: brightness(1.3);
+}
+
+.clickable:active {
+  filter: brightness(0.8);
+  transform: scale(0.96);
+}
+
+.clickable:focus-visible {
+  outline: 2px dashed white;
+  outline-offset: -5px;
+}
+
+/* ---------- ROOM PHOTOGRAPHS ---------- */
+.startRoom {
+  background-image: url("images/Screenshot_2026-11-09_181003.png");
+}
+
+.foyerRoom {
+  background-image: url("images/Screenshot_2026-11-09_181035.png");
+}
+
+.darkRoom {
+  background-image: url("images/Screenshot_2026-11-09_181055.png");
+}
+
+.stairsDownRoom {
+  background-image: url("images/Screenshot_2026-11-09_181127.png");
+}
+
+.brickDoorRoom {
+  background-image: url("images/Screenshot_2026-11-09_181313.png");
+}
+
+.pathRoom {
+  background-image: url("images/Screenshot_2026-11-09_181407.png");
+}
+
+.treesRoom {
+  background-image: url("images/Screenshot_2026-11-09_181511.png");
+}
+
+.chimneyRoom {
+  background-image: url("images/Screenshot_2026-11-09_181527.png");
+}
+
+.tileCorridorRoom {
+  background-image: url("images/Screenshot_2026-11-09_181643.png");
+}
+
+.classroomRoom {
+  background-image: url("images/Screenshot_2026-11-09_181733.png");
+}
+
+.greenStairsRoom {
+  background-image: url("images/Screenshot_2026-11-09_182018.png");
+}
+
+@media (max-width: 600px) {
+  .clickable {
+    background-size: 16vw;
+  }
+}
