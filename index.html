@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Urban Exploration</title>
+  </head>
+  <body onload="goToStart()">
+    <!-- The original eight-div layout stays unchanged. -->
+    <div class="collem-s purple">
+      <div class="block red" id="leftTop"></div>
+      <div class="block yellow" id="leftBottom"></div>
+    </div>
+
+    <div class="collem-b green">
+      <div class="top-mid orange">
+        <div class="top-block purple" id="topLeft"></div>
+        <div class="top-block green" id="topCenter"></div>
+        <div class="top-block light-grey" id="topRight"></div>
+      </div>
+      <div class="low-mid gold" id="bottom"></div>
+    </div>
+
+    <div class="collem-s orange">
+      <div class="block red" id="rightTop"></div>
+      <div class="block yellow" id="rightBottom"></div>
+    </div>
+
+    <!-- Map HUD: green = player, red = monster, blood = same room. -->
+    <aside id="miniMap" aria-label="Room minimap">
+      <img class="mini-map-base" src="images/minimap_layout.png" alt="Original ten-location minimap" />
+      <div class="map-marker player-marker" id="playerMapMarker" aria-label="Your room">
+        <img src="images/player_marker.png" alt="" />
+        <div id="bloodAlert" hidden aria-label="Monster in your room">
+          <img src="images/blood_alert.png" alt="" />
+        </div>
+      </div>
+      <div class="map-marker monster-marker" id="monsterMapMarker" aria-label="Monster room">
+        <img src="images/monster_icon.png" alt="" />
+      </div>
+      <div class="mini-map-caption">
+        <span><i class="legend-dot player-dot"></i>You</span>
+        <span><i class="legend-dot monster-dot"></i>Monster</span>
+      </div>
+    </aside>
+
+    <!-- One of the four supplied monster silhouettes appears only when it is in this room. -->
+    <div id="monsterInRoom" hidden aria-hidden="true">
+      <img id="monsterPhoto" src="images/monster_1.png" alt="" />
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
