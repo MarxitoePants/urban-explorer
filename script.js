@@ -368,19 +368,26 @@ function updateMinimap() {
   }
 }
 
-// ---------- MONSTER MOVES ONLY WHEN THE PLAYER ENTERS ANOTHER ROOM ----------
-function moveMonsterOneRoom() {
-  var possibleRooms = (monsterRoutes[monsterRoom] || []).filter(function (room) {
-    return room !== previousMonsterRoom;
+// ---------- MONSTER TELEPORTS ONLY WHEN THE PLAYER ENTERS ANOTHER ROOM ----------
+// The monster does not chase the player, flee from the player, or walk along
+// connected routes. Every time the player changes rooms, it teleports to a
+// randomly selected different minimap room. Camera panning and waiting do
+// not call this function, so they never move the monster.
+function teleportMonsterRandomly() {
+  var allRoomNames = Object.keys(rooms);
+  var possibleRooms = allRoomNames.filter(function (room) {
+    return room !== monsterRoom;
   });
-  if (!possibleRooms.length) possibleRooms = monsterRoutes[monsterRoom] || [];
 
-  if (possibleRooms.length) {
-    previousMonsterRoom = monsterRoom;
-    monsterRoom = possibleRooms[Math.floor(Math.random() * possibleRooms.length)];
-    currentMonsterPhoto = "";
-    previousMonsterPhotoRoom = null;
-  }
+  if (!possibleRooms.length) return;
+
+  previousMonsterRoom = monsterRoom;
+  monsterRoom = possibleRooms[Math.floor(Math.random() * possibleRooms.length)];
+
+  // Pick a fresh supplied monster cutout if the teleport lands in the
+  // player's room, so the room background is recomposited for that encounter.
+  currentMonsterPhoto = "";
+  previousMonsterPhotoRoom = null;
 }
 
 // ---------- SHOW ROOM + NAVIGATION HOTSPOTS ----------
@@ -394,8 +401,9 @@ function showRoom(roomName) {
   var playerChangedRooms = roomName !== currentRoom;
   currentRoom = roomName;
 
-  // The monster advances exactly one connected room when the player changes rooms.
-  if (monsterStarted && playerChangedRooms) moveMonsterOneRoom();
+  // Teleport once for every actual room change. Re-renders, waiting, and
+  // camera turns do not move the monster.
+  if (monsterStarted && playerChangedRooms) teleportMonsterRandomly();
 
   document.body.className = rooms[roomName].className;
   // Immediately switch to this room's own photo while its optional monster

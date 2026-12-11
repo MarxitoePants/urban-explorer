@@ -1,26 +1,18 @@
-# Urban Explorer — Portrait Phone Frame + Minimap Marker Fix
+# Urban Explorer
 
-## What changed
+Updated desktop framing and camera controls:
+- The two black side panels are narrower and sized close to the minimap.
+- The room photograph fills the space between the side panels; the panels are real black sections, not outer margins.
+- The left camera control uses the original curved back-button artwork rotated to point left.
+- The right camera control uses the same artwork rotated to point right.
+- On mobile, camera controls overlay the room photo and the desktop side panels are disabled.
 
-- Desktop now uses a true portrait 9:16 room-view centered on the screen.
-- The two wide black side panels are real layout columns, not margins, padding, or overlays placed over the photo.
-- The minimap sits in the right black panel. The left and right camera-turn controls sit in the black panels too.
-- Camera-turn controls use the original curved back-button artwork rotated sideways: left points left and right points right. No eye icons are used.
-- On mobile (700px wide or narrower), the photo returns to full-screen and the camera controls overlay the lower left/right edges; no black PC panels are shown.
-- The player marker remains the supplied green light artwork.
-- The monster's normal minimap position is a red-tinted version of that same light artwork (`monster_marker_red.png`). The red monster silhouette (`monster_icon.png`) is not used as the location marker.
-- `blood_alert.png` appears on the minimap only when `currentRoom === monsterRoom`. When the rooms differ, green and red lights appear separately and the blood marker is hidden.
-- The monster is composited into the actual room photo background only when it is in the player's exact current room.
-- The monster moves one connected room only when the player changes rooms. Camera turning does not move it.
-- The teacher's original eight clickable div layout is preserved; `index.html` only adds the minimap inside the right side panel.
+Room movement, minimap, player/monster markers, same-room blood alert, and the bottom Back / Turn Around button behavior are preserved from the previous portrait-frame build.
 
-## Files
+For GitHub Pages, keep `index.html`, `style.css`, `script.js`, and the `images` folder together at the repository root.
 
-- `index.html`
-- `style.css`
-- `script.js`
-- `images/` — room photos, monster cutouts, map art, marker art, arrows, and back/turn-around artwork.
 
-## GitHub upload
-
-Extract the ZIP and upload the contents of the `Urban-Explorer-Phone-Frame-Fixed` folder to the root of the existing GitHub repository, replacing the old `index.html`, `style.css`, `script.js`, and `images` folder.
+## Monster movement
+- The monster teleports to a randomly chosen different room only when the player enters a different room.
+- It does not chase the player, flee from the player, or move when the player waits or pans the camera.
+- The green player marker and red monster marker remain separate unless both are in the exact same room; then the minimap shows the blood marker at that room.

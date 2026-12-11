@@ -1,13 +1,14 @@
 /*
   Urban Explorer layout
-  Desktop: portrait 9:16 room-view in the CENTER, with two wide black
-  side panels. These are actual black panels, not margins/padding overlays.
+  Desktop: room-view fills the CENTER, with two black side panels sized
+  close to the minimap. These are actual panels, not margins/padding overlays.
   Mobile: room photo fills the screen; camera controls sit over its edges.
 */
 
 :root {
-  --phone-view-width: min(56.25vh, 100vw);
-  --camera-control-size: clamp(96px, 9vw, 176px);
+  /* Side panels are sized close to the minimap, not half the screen. */
+  --side-panel-width: clamp(180px, 16vw, 310px);
+  --camera-control-size: clamp(76px, 6vw, 112px);
 }
 
 html,
@@ -27,7 +28,7 @@ body {
 
 body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--phone-view-width) minmax(0, 1fr);
+  grid-template-columns: var(--side-panel-width) minmax(0, 1fr) var(--side-panel-width);
   grid-template-rows: 100%;
   background: #000;
   -webkit-tap-highlight-color: transparent;
@@ -282,11 +283,14 @@ body.classroomRoom .collem-b { --room-image: url("images/Screenshot_2026-11-09_1
   background-position: center;
   background-size: contain;
   pointer-events: none;
-  transform: translate(-50%, -50%) rotate(-90deg);
+  /* The supplied U-shaped back button points down by default.
+     Rotate it clockwise on the LEFT so it points left. */
+  transform: translate(-50%, -50%) rotate(90deg);
 }
 
 .camera-control.camera-right::before {
-  transform: translate(-50%, -50%) rotate(90deg);
+  /* Mirror the direction on the RIGHT so it points right. */
+  transform: translate(-50%, -50%) rotate(-90deg);
 }
 
 .camera-control.at-edge::before { opacity: 0.35; }
