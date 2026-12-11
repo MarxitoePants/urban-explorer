@@ -7,7 +7,7 @@
     <title>Urban Exploration</title>
   </head>
   <body onload="startExperience()">
-    <!-- Original eight-div layout: structure kept for the assignment. -->
+    <!-- Teacher's original eight-div layout. -->
     <div class="collem-s purple">
       <div class="block red" id="leftTop"></div>
       <div class="block yellow" id="leftBottom"></div>
@@ -27,14 +27,14 @@
       <div class="block yellow" id="rightBottom"></div>
     </div>
 
-    <!-- The minimap is exactly the user-drawn map, with supplied green/red markers only. -->
+    <!-- Original hand-drawn minimap, with only the user's supplied markers. -->
     <aside id="miniMap" aria-label="Room minimap">
-      <img class="mini-map-base" src="images/minimap_layout.png" alt="Ten-location room map" />
+      <img class="mini-map-base" src="images/minimap_layout.png" alt="Room minimap" />
       <div class="map-marker player-marker" id="playerMapMarker" aria-label="Your location">
-        <img src="images/player_marker.png" alt="You are here" />
+        <img src="images/player_marker.png" alt="" />
       </div>
       <div class="map-marker monster-marker" id="monsterMapMarker" aria-label="Monster location">
-        <img src="images/monster_icon.png" alt="Monster location" />
+        <img src="images/monster_icon.png" alt="" />
       </div>
       <div id="bloodAlert" hidden aria-label="You and the monster are in the same room">
         <img src="images/blood_alert.png" alt="" />

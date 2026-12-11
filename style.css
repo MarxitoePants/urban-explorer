@@ -1,8 +1,14 @@
+/* Full-screen photo viewer: no browser margins or white page edges. */
 html,
 body {
+  position: fixed;
+  inset: 0;
   width: 100%;
   height: 100%;
   margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #000;
 }
 
 * {
@@ -11,34 +17,18 @@ body {
 
 body {
   display: flex;
-  overflow: hidden;
   background-color: #000;
-
-  /* Two background layers: the monster (when present), then the room photo. */
-  background-image: var(--monster-image, none), var(--room-image, none);
-  background-repeat: no-repeat, no-repeat;
-  background-size: var(--monster-width) var(--monster-height), var(--room-size, cover);
-  background-position:
-    calc(var(--monster-center-x) - var(--monster-half-width) + var(--pan-x, 0px))
-    calc(var(--monster-center-y) - var(--monster-half-height) + var(--pan-y, 0px)),
-    calc(50% + var(--pan-x, 0px)) calc(50% + var(--pan-y, 0px));
+  background-image: var(--room-image, none);
+  background-repeat: no-repeat;
+  background-size: var(--room-size, cover);
+  background-position: calc(50% + var(--pan-x, 0px)) calc(50% + var(--pan-y, 0px));
   transition: background-position 280ms ease;
-
+  -webkit-tap-highlight-color: transparent;
   --room-image: none;
-  --monster-image: none;
   --room-size: cover;
   --pan-x: 0px;
   --pan-y: 0px;
-
-  /* Monster placement within the room photograph. */
-  --monster-width: clamp(118px, 20vw, 285px);
-  --monster-height: clamp(175px, 40vh, 390px);
-  --monster-half-width: clamp(59px, 10vw, 142.5px);
-  --monster-half-height: clamp(87.5px, 20vh, 195px);
-  --monster-center-x: 70vw;
-  --monster-center-y: 58vh;
-
-  -webkit-tap-highlight-color: transparent;
+  --frame-size: 0px;
 }
 
 /* ---------- ORIGINAL EIGHT-DIV LAYOUT ---------- */
@@ -48,6 +38,7 @@ body {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+  min-width: 0;
 }
 
 .collem-b {
@@ -56,6 +47,7 @@ body {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+  min-width: 0;
 }
 
 .block {
@@ -80,8 +72,8 @@ body {
   min-height: 0;
 }
 
-/* ---------- CLICKABLE PHOTO HOTSPOTS ---------- */
-/* There is deliberately NO Go Here? graphic in this project. */
+/* ---------- ROOM-ENTRY ARROWS ---------- */
+/* Uses the supplied arrow drawings. The old Go Here? graphic is not used. */
 .clickable {
   position: relative;
   z-index: 10;
@@ -89,112 +81,81 @@ body {
   background-color: transparent !important;
   background-repeat: no-repeat;
   background-position: center;
-  background-size: clamp(76px, 7vw, 128px);
+  background-size: clamp(72px, 7.2vw, 132px);
+  border: 0;
+  box-shadow: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Direction arrows used on actual room-entry / look hotspots. */
-.clickable.icon-up {
-  background-image: url("images/arrow_up.png");
-}
+.clickable.icon-up { background-image: url("images/arrow_up.png"); }
+.clickable.icon-down { background-image: url("images/arrow_down.png"); }
+.clickable.icon-left { background-image: url("images/arrow_left.png"); }
+.clickable.icon-right { background-image: url("images/arrow_right.png"); }
 
-.clickable.icon-down {
-  background-image: url("images/arrow_down.png");
-}
-
-.clickable.icon-left {
-  background-image: url("images/arrow_left.png");
-}
-
-.clickable.icon-right {
-  background-image: url("images/arrow_right.png");
-}
-
-/* The regular back and turn-around controls occupy the SAME bottom div. */
-.clickable.icon-back {
-  background-image: url("images/Untitled_Artwork-Photoroom.png");
-  background-size: 76% 76%;
-}
-
+/* The bottom curved PNG stays in the same place for both Back and Turn Around. */
+.clickable.icon-back,
 .clickable.icon-turn {
-  background-image: url("images/turn_around.png");
-  background-size: 76% 76%;
+  background-image: url("images/Untitled_Artwork-Photoroom.png");
+  background-size: 82% 92%;
+  background-position: center;
 }
 
-.clickable:hover {
-  filter: brightness(1.2);
-}
+.clickable:hover { filter: brightness(1.12); }
+.clickable:active { filter: brightness(0.86); }
+.clickable:focus,
+.clickable:focus-visible { outline: none; }
 
-.clickable:active {
-  filter: brightness(0.82);
-}
-
-.clickable:focus-visible {
-  outline: 2px dashed white;
-  outline-offset: -5px;
-}
-
-/* ---------- ROOM PHOTOGRAPHS ---------- */
+/* ---------- TEN ROOM PHOTOS ---------- */
 .startRoom { --room-image: url("images/Screenshot_2026-11-09_181003.png"); }
-
 .foyerRoom { --room-image: url("images/Screenshot_2026-11-09_181035.png"); }
-
 .darkRoom { --room-image: url("images/Screenshot_2026-11-09_181055.png"); }
-
 .stairsDownRoom { --room-image: url("images/Screenshot_2026-11-09_181127.png"); }
-
 .lookOverRailRoom { --room-image: url("images/Screenshot_2026-11-09_181206.png"); }
-
-.brickDoorRoom { --room-image: url("images/Screenshot_2026-11-09_181313.png"); }
-
 .pathRoom { --room-image: url("images/Screenshot_2026-11-09_181407.png"); }
-
 .treesRoom { --room-image: url("images/Screenshot_2026-11-09_181511.png"); }
-
 .chimneyRoom { --room-image: url("images/Screenshot_2026-11-09_181527.png"); }
-
 .tileCorridorRoom { --room-image: url("images/Screenshot_2026-11-09_181643.png"); }
-
 .classroomRoom { --room-image: url("images/Screenshot_2026-11-09_181733.png"); }
 
-.greenStairsRoom { --room-image: url("images/Screenshot_2026-11-09_182018.png"); }
-
-/* ---------- MINIMAP ---------- */
+/* ---------- ORIGINAL HAND-DRAWN MINIMAP ---------- */
 #miniMap {
   position: fixed;
   z-index: 50;
-  top: 28px;
-  right: 34px;
-  width: clamp(178px, 18vw, 270px);
+  top: clamp(18px, 2.3vw, 32px);
+  right: clamp(18px, 2.3vw, 32px);
+  width: clamp(176px, 17vw, 270px);
   aspect-ratio: 1 / 1;
   overflow: visible;
   pointer-events: none;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.75));
+  background: transparent;
+  border: 0;
+  outline: 0;
+  box-shadow: none !important;
+  filter: none !important;
 }
 
 .mini-map-base {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: fill;
+  object-fit: contain;
+  background: transparent;
+  border: 0;
+  box-shadow: none !important;
+  filter: none !important;
 }
 
 .map-marker {
   position: absolute;
-  width: 10%;
-  aspect-ratio: 1;
+  width: 10.5%;
+  aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
   opacity: 1;
   pointer-events: none;
-}
-
-/* Use the user's supplied green and red marker artwork directly.
-   No CSS-created glow, dimming, blur, or opacity is applied. */
-.map-marker::before {
-  content: none;
-  display: none;
+  box-shadow: none !important;
+  filter: none !important;
 }
 
 .map-marker > img {
@@ -203,37 +164,25 @@ body {
   height: 100%;
   object-fit: contain;
   opacity: 1;
-  filter: none;
+  filter: none !important;
+  box-shadow: none !important;
 }
 
-.player-marker {
-  z-index: 3;
-}
+.player-marker { z-index: 3; }
+.monster-marker { z-index: 4; }
+.map-marker[hidden],
+#bloodAlert[hidden] { display: none !important; }
 
-.monster-marker {
-  z-index: 4;
-}
-
-.map-marker[hidden] {
-  display: none !important;
-}
-
-
-#bloodAlert[hidden] {
-  display: none !important;
-}
-
-/* The supplied blood artwork appears ON THE MINIMAP at the shared room node.
-   It replaces both location markers only while player and monster share one exact room. */
+/* Blood art appears ON THE MAP at the shared node when both are in one room. */
 #bloodAlert {
   position: absolute;
   z-index: 6;
-  left: 0;
-  top: 0;
-  width: 20%;
+  width: 19%;
   aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%);
   pointer-events: none;
+  box-shadow: none !important;
+  filter: none !important;
 }
 
 #bloodAlert img {
@@ -242,74 +191,79 @@ body {
   height: 100%;
   object-fit: contain;
   opacity: 1;
-  filter: none;
+  box-shadow: none !important;
+  filter: none !important;
 }
 
-/* ---------- LEFT/RIGHT CAMERA CONTROLS: PC + MOBILE ---------- */
-/* These two side-bottom areas are only for panning. They never enter rooms. */
+/* ---------- CAMERA CONTROLS: PC + MOBILE ---------- */
+/*
+   The left/right camera controls reuse the SAME curved back-button PNG.
+   The artwork is rotated sideways; the eye-arrow assets are not used here.
+*/
 .camera-control {
   z-index: 12;
+  position: relative;
   background-color: transparent !important;
+  background-image: none !important;
   border: 0 !important;
+  outline: 0 !important;
   box-shadow: none !important;
+  touch-action: manipulation;
+  overflow: visible;
+}
+
+.camera-control::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-image: url("images/Untitled_Artwork-Photoroom.png");
   background-repeat: no-repeat;
   background-position: center;
-  background-size: clamp(72px, 7vw, 118px);
-  touch-action: manipulation;
+  background-size: 88% 88%;
+  pointer-events: none;
 }
 
-.camera-control.icon-left {
-  background-image: url("images/arrow_left.png");
-}
+/* The curved V points down in its original orientation. Rotate it to point sideways. */
+.camera-control.icon-left::before { transform: rotate(90deg); }
+.camera-control.icon-right::before { transform: rotate(-90deg); }
+.camera-control.at-edge::before { opacity: 0.38; }
 
-.camera-control.icon-right {
-  background-image: url("images/arrow_right.png");
-}
-
-.camera-control.at-edge {
-  opacity: 0.24;
-}
-
-/* ---------- DESKTOP PHONE-RECORDING BORDER ---------- */
+/* ---------- PC BLACK SIDE BORDERS ---------- */
+/*
+   Two vertical black bars like a TikTok desktop player.
+   These are actual bars over the photo, NOT margins or an all-around frame.
+   The photo still reaches the top and bottom edges of the screen.
+*/
 @media (min-width: 701px) {
+  body { --frame-size: clamp(38px, 4.2vw, 76px); }
+
+  body::before,
   body::after {
     content: "";
     position: fixed;
-    inset: 0;
-    z-index: 1000;
-    box-sizing: border-box;
-    border: clamp(20px, 2.2vw, 34px) solid #000;
+    top: 0;
+    bottom: 0;
+    width: var(--frame-size);
+    background: #000;
+    z-index: 8;
     pointer-events: none;
+    box-shadow: none;
+    border: 0;
   }
+
+  body::before { left: 0; }
+  body::after { right: 0; }
 }
 
-/* ---------- MOBILE SIZING ---------- */
+/* ---------- MOBILE ---------- */
 @media (max-width: 700px) {
-  body {
-    touch-action: pan-y;
-  }
-
   #miniMap {
     top: 8px;
     right: 8px;
-    width: clamp(116px, 29vw, 176px);
+    width: clamp(112px, 28vw, 176px);
   }
 
-  body {
-    --monster-width: clamp(100px, 31vw, 185px);
-    --monster-height: clamp(155px, 39vh, 255px);
-    --monster-half-width: clamp(50px, 15.5vw, 92.5px);
-    --monster-half-height: clamp(77.5px, 19.5vh, 127.5px);
-    --monster-center-x: 68vw;
-    --monster-center-y: 57vh;
-  }
-
-
-  .camera-control {
-    background-size: clamp(66px, 16vw, 105px);
-  }
-
-  .clickable:not(.icon-back):not(.icon-turn):not(.camera-control) {
-    background-size: clamp(60px, 15vw, 96px);
-  }
+  .clickable { background-size: clamp(58px, 15vw, 96px); }
+  .camera-control::before { background-size: 82% 82%; }
 }
