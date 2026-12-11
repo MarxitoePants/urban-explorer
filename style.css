@@ -1,0 +1,315 @@
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  overflow: hidden;
+  background-color: #000;
+
+  /* Two background layers: the monster (when present), then the room photo. */
+  background-image: var(--monster-image, none), var(--room-image, none);
+  background-repeat: no-repeat, no-repeat;
+  background-size: var(--monster-width) var(--monster-height), var(--room-size, cover);
+  background-position:
+    calc(var(--monster-center-x) - var(--monster-half-width) + var(--pan-x, 0px))
+    calc(var(--monster-center-y) - var(--monster-half-height) + var(--pan-y, 0px)),
+    calc(50% + var(--pan-x, 0px)) calc(50% + var(--pan-y, 0px));
+  transition: background-position 280ms ease;
+
+  --room-image: none;
+  --monster-image: none;
+  --room-size: cover;
+  --pan-x: 0px;
+  --pan-y: 0px;
+
+  /* Monster placement within the room photograph. */
+  --monster-width: clamp(118px, 20vw, 285px);
+  --monster-height: clamp(175px, 40vh, 390px);
+  --monster-half-width: clamp(59px, 10vw, 142.5px);
+  --monster-half-height: clamp(87.5px, 20vh, 195px);
+  --monster-center-x: 70vw;
+  --monster-center-y: 58vh;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- ORIGINAL EIGHT-DIV LAYOUT ---------- */
+.collem-s {
+  width: 20%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.collem-b {
+  width: 60%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.block {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.top-mid {
+  height: 75%;
+  display: flex;
+  min-height: 0;
+}
+
+.top-block {
+  flex: 1;
+  min-width: 0;
+}
+
+.low-mid {
+  height: 25%;
+  min-height: 0;
+}
+
+/* ---------- CLICKABLE PHOTO HOTSPOTS ---------- */
+/* There is deliberately NO Go Here? graphic in this project. */
+.clickable {
+  position: relative;
+  z-index: 10;
+  cursor: pointer;
+  background-color: transparent !important;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: clamp(76px, 7vw, 128px);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Direction arrows used on actual room-entry / look hotspots. */
+.clickable.icon-up {
+  background-image: url("images/arrow_up.png");
+}
+
+.clickable.icon-down {
+  background-image: url("images/arrow_down.png");
+}
+
+.clickable.icon-left {
+  background-image: url("images/arrow_left.png");
+}
+
+.clickable.icon-right {
+  background-image: url("images/arrow_right.png");
+}
+
+/* The regular back and turn-around controls occupy the SAME bottom div. */
+.clickable.icon-back {
+  background-image: url("images/Untitled_Artwork-Photoroom.png");
+  background-size: 76% 76%;
+}
+
+.clickable.icon-turn {
+  background-image: url("images/turn_around.png");
+  background-size: 76% 76%;
+}
+
+.clickable:hover {
+  filter: brightness(1.2);
+}
+
+.clickable:active {
+  filter: brightness(0.82);
+}
+
+.clickable:focus-visible {
+  outline: 2px dashed white;
+  outline-offset: -5px;
+}
+
+/* ---------- ROOM PHOTOGRAPHS ---------- */
+.startRoom { --room-image: url("images/Screenshot_2026-11-09_181003.png"); }
+
+.foyerRoom { --room-image: url("images/Screenshot_2026-11-09_181035.png"); }
+
+.darkRoom { --room-image: url("images/Screenshot_2026-11-09_181055.png"); }
+
+.stairsDownRoom { --room-image: url("images/Screenshot_2026-11-09_181127.png"); }
+
+.lookOverRailRoom { --room-image: url("images/Screenshot_2026-11-09_181206.png"); }
+
+.brickDoorRoom { --room-image: url("images/Screenshot_2026-11-09_181313.png"); }
+
+.pathRoom { --room-image: url("images/Screenshot_2026-11-09_181407.png"); }
+
+.treesRoom { --room-image: url("images/Screenshot_2026-11-09_181511.png"); }
+
+.chimneyRoom { --room-image: url("images/Screenshot_2026-11-09_181527.png"); }
+
+.tileCorridorRoom { --room-image: url("images/Screenshot_2026-11-09_181643.png"); }
+
+.classroomRoom { --room-image: url("images/Screenshot_2026-11-09_181733.png"); }
+
+.greenStairsRoom { --room-image: url("images/Screenshot_2026-11-09_182018.png"); }
+
+/* ---------- MINIMAP ---------- */
+#miniMap {
+  position: fixed;
+  z-index: 50;
+  top: 28px;
+  right: 34px;
+  width: clamp(178px, 18vw, 270px);
+  aspect-ratio: 1 / 1;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.75));
+}
+
+.mini-map-base {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.map-marker {
+  position: absolute;
+  width: 10%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* Use the user's supplied green and red marker artwork directly.
+   No CSS-created glow, dimming, blur, or opacity is applied. */
+.map-marker::before {
+  content: none;
+  display: none;
+}
+
+.map-marker > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 1;
+  filter: none;
+}
+
+.player-marker {
+  z-index: 3;
+}
+
+.monster-marker {
+  z-index: 4;
+}
+
+.map-marker[hidden] {
+  display: none !important;
+}
+
+
+#bloodAlert[hidden] {
+  display: none !important;
+}
+
+/* The supplied blood artwork appears ON THE MINIMAP at the shared room node.
+   It replaces both location markers only while player and monster share one exact room. */
+#bloodAlert {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  top: 0;
+  width: 20%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+#bloodAlert img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 1;
+  filter: none;
+}
+
+/* ---------- LEFT/RIGHT CAMERA CONTROLS: PC + MOBILE ---------- */
+/* These two side-bottom areas are only for panning. They never enter rooms. */
+.camera-control {
+  z-index: 12;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: clamp(72px, 7vw, 118px);
+  touch-action: manipulation;
+}
+
+.camera-control.icon-left {
+  background-image: url("images/arrow_left.png");
+}
+
+.camera-control.icon-right {
+  background-image: url("images/arrow_right.png");
+}
+
+.camera-control.at-edge {
+  opacity: 0.24;
+}
+
+/* ---------- DESKTOP PHONE-RECORDING BORDER ---------- */
+@media (min-width: 701px) {
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    box-sizing: border-box;
+    border: clamp(20px, 2.2vw, 34px) solid #000;
+    pointer-events: none;
+  }
+}
+
+/* ---------- MOBILE SIZING ---------- */
+@media (max-width: 700px) {
+  body {
+    touch-action: pan-y;
+  }
+
+  #miniMap {
+    top: 8px;
+    right: 8px;
+    width: clamp(116px, 29vw, 176px);
+  }
+
+  body {
+    --monster-width: clamp(100px, 31vw, 185px);
+    --monster-height: clamp(155px, 39vh, 255px);
+    --monster-half-width: clamp(50px, 15.5vw, 92.5px);
+    --monster-half-height: clamp(77.5px, 19.5vh, 127.5px);
+    --monster-center-x: 68vw;
+    --monster-center-y: 57vh;
+  }
+
+
+  .camera-control {
+    background-size: clamp(66px, 16vw, 105px);
+  }
+
+  .clickable:not(.icon-back):not(.icon-turn):not(.camera-control) {
+    background-size: clamp(60px, 15vw, 96px);
+  }
+}
