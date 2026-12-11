@@ -1,4 +1,6 @@
 /* Full-screen photo viewer: no browser margins or white page edges. */
+:root { --pc-border-width: 0px; }
+
 html,
 body {
   position: fixed;
@@ -28,7 +30,6 @@ body {
   --room-size: cover;
   --pan-x: 0px;
   --pan-y: 0px;
-  --frame-size: 0px;
 }
 
 /* ---------- ORIGINAL EIGHT-DIV LAYOUT ---------- */
@@ -92,12 +93,44 @@ body {
 .clickable.icon-left { background-image: url("images/arrow_left.png"); }
 .clickable.icon-right { background-image: url("images/arrow_right.png"); }
 
-/* The bottom curved PNG stays in the same place for both Back and Turn Around. */
-.clickable.icon-back,
-.clickable.icon-turn {
-  background-image: url("images/Untitled_Artwork-Photoroom.png");
-  background-size: 82% 92%;
-  background-position: center;
+/* ---------- ALWAYS-VISIBLE BOTTOM BACK / TURN-AROUND CONTROL ---------- */
+/* Keep the bottom control in the original low-mid slot. Give it a real
+   minimum hit area and force the chosen artwork to render above the photo. */
+#bottom {
+  position: relative;
+  z-index: 30;
+  display: block;
+  flex: 0 0 25%;
+  width: 100%;
+  height: 25%;
+  min-height: 110px;
+  margin: 0;
+  padding: 0;
+  pointer-events: auto;
+}
+
+#bottom.clickable {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  background-color: transparent !important;
+  background-repeat: no-repeat !important;
+  background-position: center 52% !important;
+  background-size: min(82%, 620px) 88% !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Ordinary Back uses the original curved U-shaped artwork. */
+#bottom.clickable.icon-back {
+  background-image: url("images/Untitled_Artwork-Photoroom.png") !important;
+}
+
+/* Turn Around uses the user's dedicated purple turn-around artwork. */
+#bottom.clickable.icon-turn {
+  background-image: url("images/turn_around.png") !important;
+  background-size: min(58%, 330px) 82% !important;
+  background-position: center 52% !important;
 }
 
 .clickable:hover { filter: brightness(1.12); }
@@ -122,7 +155,7 @@ body {
   position: fixed;
   z-index: 50;
   top: clamp(18px, 2.3vw, 32px);
-  right: clamp(18px, 2.3vw, 32px);
+  right: calc(var(--pc-border-width, 0px) + clamp(12px, 1.2vw, 20px));
   width: clamp(176px, 17vw, 270px);
   aspect-ratio: 1 / 1;
   overflow: visible;
@@ -237,33 +270,43 @@ body {
 .camera-control:focus-visible { outline: none !important; }
 
 /* ---------- PC BLACK SIDE BORDERS ---------- */
-/* Two solid vertical bars are drawn OVER the photo at the viewport edges.
-   They are not margins: the page and photograph still fill the whole screen. */
-@media (min-width: 701px) {
-  body { --frame-size: clamp(64px, 6vw, 104px); }
+/* Two opaque vertical bars sit ON TOP of the full-bleed photo.
+   They are real fixed overlays, not margins or padding. */
+.pc-side-border {
+  display: none;
+}
 
-  body::before,
-  body::after {
-    content: "";
+@media (min-width: 701px) {
+  :root {
+    --pc-border-width: clamp(48px, 4.2vw, 76px);
+  }
+
+  .pc-side-border {
+    display: block;
     position: fixed;
     top: 0;
     bottom: 0;
-    width: clamp(64px, 6vw, 104px);
+    width: var(--pc-border-width);
     height: 100vh;
-    background: #000;
-    z-index: 40;
-    pointer-events: none;
-    box-shadow: none;
+    margin: 0;
+    padding: 0;
     border: 0;
     border-radius: 0;
+    outline: 0;
+    background: #000 !important;
+    box-shadow: none !important;
+    z-index: 1000;
+    pointer-events: none;
   }
 
-  body::before { left: 0; }
-  body::after { right: 0; }
+  .pc-side-border-left { left: 0; }
+  .pc-side-border-right { right: 0; }
 }
 
 /* ---------- MOBILE ---------- */
 @media (max-width: 700px) {
+  :root { --pc-border-width: 0px; }
+
   #miniMap {
     top: 8px;
     right: 8px;

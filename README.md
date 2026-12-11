@@ -1,16 +1,14 @@
-# Urban Explorer — Corrected PC borders and camera controls
+# Urban Explorer — PC border and entrance placement repair
 
-This is the current full GitHub Pages project.
+This package keeps the current room navigation, monster-in-background compositing, minimap, and same-room blood marker behavior.
 
-## Latest visual corrections
-
-- PC uses exactly two solid black vertical bars, overlaid at the far left and far right of the viewport. They are not page margins; the photograph still fills the viewport behind them.
-- Browser/page margins and padding are zero.
-- Left/right camera controls use the original curved back-button artwork (`Untitled_Artwork-Photoroom.png`) cropped only to remove unused transparent canvas, then rotated sideways. They do not use the eye-arrow icons.
-- The normal bottom Back / Turn Around button continues to use the original back-button artwork in its normal orientation.
-- Room-entry arrows continue to use the user's directional arrow artwork.
-- The supplied original minimap art and existing room/monster behavior are retained.
+## This update
+- Adds two solid black vertical bars as fixed overlays flush to the left and right viewport edges on PC. They are not margins or padding.
+- Keeps the page and room photo full-bleed behind the bars.
+- Moves the Outside Building entry arrow from the left wall hotspot to the center hotspot directly over the front door.
+- Keeps the camera controls using the original curved back-button artwork rotated sideways. It does not use the eye-direction icons for camera turning.
+- The blood minimap marker appears only when `currentRoom === monsterRoom`; otherwise the separate green player and red monster markers are shown.
+- The monster is composited into the room photo background only when it is in the player's current room.
 
 ## Upload
-
-Extract the ZIP and upload the contents of `Urban-Explorer-Fixed-Layout` to the root of the existing GitHub repository, replacing the older `index.html`, `style.css`, and `script.js` and merging/replacing the `images` folder.
+Upload the contents of this folder to the root of the existing GitHub Pages repository, replacing the previous project files and `images` folder.

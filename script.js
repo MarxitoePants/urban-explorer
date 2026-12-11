@@ -305,7 +305,7 @@ function addCameraControls() {
 }
 
 function getFrameSize() {
-  var value = getComputedStyle(document.body).getPropertyValue("--frame-size");
+  var value = getComputedStyle(document.documentElement).getPropertyValue("--pc-border-width");
   return parseFloat(value) || 0;
 }
 
@@ -398,9 +398,10 @@ function showRoom(roomName) {
   document.body.style.setProperty("--pan-x", "0px");
   document.body.style.setProperty("--pan-y", "0px");
 
-  // #6 — OUTSIDE BUILDING. Only the obvious front door is clickable.
+  // #6 — OUTSIDE BUILDING. Put the entry arrow directly over the centered front door.
+  // topCenterDiv is the middle hotspot; topLeftDiv was incorrectly placing it over the wall/window.
   if (roomName === "start") {
-    makeClickable(topLeftDiv, goToFoyer, "Enter through the front door", "up");
+    makeClickable(topCenterDiv, goToFoyer, "Enter through the front door", "up");
     makeBackButton(goToPath, "Turn around toward the Overgrown Path", true);
   }
 
@@ -426,7 +427,7 @@ function showRoom(roomName) {
 
   if (roomName === "path") {
     makeClickable(topCenterDiv, goToTrees, "Continue along the path", "up");
-    makeBackButton(goToStart, "Return to Outside Building", false);
+    makeBackButton(goToStart, "Turn around to return to Outside Building", true);
   }
 
   if (roomName === "trees") {
