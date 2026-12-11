@@ -196,47 +196,51 @@ body {
 }
 
 /* ---------- CAMERA CONTROLS: PC + MOBILE ---------- */
-/*
-   The left/right camera controls reuse the SAME curved back-button PNG.
-   The artwork is rotated sideways; the eye-arrow assets are not used here.
-*/
+/* The camera controls use ONLY the original curved back-button artwork,
+   rotated sideways. They do not use any eye/arrow artwork. */
 .camera-control {
-  z-index: 12;
   position: relative;
-  background-color: transparent !important;
+  z-index: 12;
+  cursor: pointer;
+  background: transparent !important;
   background-image: none !important;
   border: 0 !important;
   outline: 0 !important;
   box-shadow: none !important;
   touch-action: manipulation;
-  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .camera-control::before {
   content: "";
   position: absolute;
-  inset: 0;
+  left: 50%;
+  top: 50%;
+  width: clamp(88px, 9vw, 150px);
+  height: clamp(88px, 9vw, 150px);
   display: block;
-  background-image: url("images/Untitled_Artwork-Photoroom.png");
+  background-image: url("images/back-button-cropped.png");
   background-repeat: no-repeat;
   background-position: center;
-  background-size: 88% 88%;
+  background-size: contain;
   pointer-events: none;
+  transform: translate(-50%, -50%) rotate(90deg);
 }
 
-/* The curved V points down in its original orientation. Rotate it to point sideways. */
-.camera-control.icon-left::before { transform: rotate(90deg); }
-.camera-control.icon-right::before { transform: rotate(-90deg); }
+.camera-control.camera-right::before {
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
 .camera-control.at-edge::before { opacity: 0.38; }
 
+.camera-control:focus,
+.camera-control:focus-visible { outline: none !important; }
+
 /* ---------- PC BLACK SIDE BORDERS ---------- */
-/*
-   Two vertical black bars like a TikTok desktop player.
-   These are actual bars over the photo, NOT margins or an all-around frame.
-   The photo still reaches the top and bottom edges of the screen.
-*/
+/* Two solid vertical bars are drawn OVER the photo at the viewport edges.
+   They are not margins: the page and photograph still fill the whole screen. */
 @media (min-width: 701px) {
-  body { --frame-size: clamp(38px, 4.2vw, 76px); }
+  body { --frame-size: clamp(64px, 6vw, 104px); }
 
   body::before,
   body::after {
@@ -244,12 +248,14 @@ body {
     position: fixed;
     top: 0;
     bottom: 0;
-    width: var(--frame-size);
+    width: clamp(64px, 6vw, 104px);
+    height: 100vh;
     background: #000;
-    z-index: 8;
+    z-index: 40;
     pointer-events: none;
     box-shadow: none;
     border: 0;
+    border-radius: 0;
   }
 
   body::before { left: 0; }
@@ -265,5 +271,8 @@ body {
   }
 
   .clickable { background-size: clamp(58px, 15vw, 96px); }
-  .camera-control::before { background-size: 82% 82%; }
+  .camera-control::before {
+    width: clamp(68px, 18vw, 112px);
+    height: clamp(68px, 18vw, 112px);
+  }
 }

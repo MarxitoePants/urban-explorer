@@ -217,7 +217,7 @@ function resetDivs() {
     div.onkeydown = null;
     div.classList.remove(
       "clickable", "icon-up", "icon-down", "icon-left", "icon-right",
-      "icon-back", "icon-turn", "camera-control", "at-edge"
+      "icon-back", "icon-turn", "camera-control", "camera-left", "camera-right", "at-edge"
     );
     div.removeAttribute("role");
     div.removeAttribute("tabindex");
@@ -280,12 +280,27 @@ function turnViewRight() {
   setPan(panX - Math.max(70, Math.round(visibleWidth * 0.28)), panY);
 }
 
+function makeCameraControl(div, action, label, directionClass) {
+  // Use a dedicated camera class so room-entry arrow artwork cannot appear here.
+  // The CSS pseudo-element displays the curved back-button PNG rotated sideways.
+  div.classList.add("clickable", "camera-control", directionClass);
+  div.setAttribute("role", "button");
+  div.setAttribute("tabindex", "0");
+  div.setAttribute("aria-label", label);
+  div.onclick = action;
+  div.onkeydown = function (event) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      action();
+    }
+  };
+}
+
 function addCameraControls() {
   // Side controls only pan the photograph; they never navigate to another room.
-  makeClickable(leftBottomDiv, turnViewLeft, "Turn view left", "left");
-  makeClickable(rightBottomDiv, turnViewRight, "Turn view right", "right");
-  leftBottomDiv.classList.add("camera-control");
-  rightBottomDiv.classList.add("camera-control");
+  // Both controls use the original curved back-button artwork, turned sideways.
+  makeCameraControl(leftBottomDiv, turnViewLeft, "Turn view left", "camera-left");
+  makeCameraControl(rightBottomDiv, turnViewRight, "Turn view right", "camera-right");
   updatePanEdges();
 }
 
