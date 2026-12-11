@@ -7,13 +7,14 @@
     <title>Urban Exploration</title>
   </head>
   <body onload="startExperience()">
-    <!-- Teacher's original eight-div layout. -->
-    <div class="collem-s purple">
+    <!-- Left black side panel. The lower half is the left camera-turn control. -->
+    <div class="collem-s left-sidebar">
       <div class="block red" id="leftTop"></div>
       <div class="block yellow" id="leftBottom"></div>
     </div>
 
-    <div class="collem-b green">
+    <!-- Portrait phone-camera view. Teacher's original center-column div layout is kept. -->
+    <div class="collem-b green" id="roomView">
       <div class="top-mid orange">
         <div class="top-block purple" id="topLeft"></div>
         <div class="top-block green" id="topCenter"></div>
@@ -22,28 +23,24 @@
       <div class="low-mid gold" id="bottom"></div>
     </div>
 
-    <div class="collem-s orange">
+    <!-- Right black side panel. The minimap sits above the right camera-turn control. -->
+    <div class="collem-s orange right-sidebar">
       <div class="block red" id="rightTop"></div>
       <div class="block yellow" id="rightBottom"></div>
+
+      <aside id="miniMap" aria-label="Room minimap">
+        <img class="mini-map-base" src="images/minimap_layout.png" alt="" />
+        <div class="map-marker player-marker" id="playerMapMarker" aria-label="Your location">
+          <img src="images/player_marker.png" alt="" />
+        </div>
+        <div class="map-marker monster-marker" id="monsterMapMarker" aria-label="Monster location">
+          <img src="images/monster_marker_red.png" alt="" />
+        </div>
+        <div id="bloodAlert" hidden aria-label="You and the monster are in the same room">
+          <img src="images/blood_alert.png" alt="" />
+        </div>
+      </aside>
     </div>
-
-    <!-- Fixed black side bars on desktop: overlays, not page margins. -->
-    <div class="pc-side-border pc-side-border-left" aria-hidden="true"></div>
-    <div class="pc-side-border pc-side-border-right" aria-hidden="true"></div>
-
-    <!-- Original hand-drawn minimap, with only the user's supplied markers. -->
-    <aside id="miniMap" aria-label="Room minimap">
-      <img class="mini-map-base" src="images/minimap_layout.png" alt="Room minimap" />
-      <div class="map-marker player-marker" id="playerMapMarker" aria-label="Your location">
-        <img src="images/player_marker.png" alt="" />
-      </div>
-      <div class="map-marker monster-marker" id="monsterMapMarker" aria-label="Monster location">
-        <img src="images/monster_icon.png" alt="" />
-      </div>
-      <div id="bloodAlert" hidden aria-label="You and the monster are in the same room">
-        <img src="images/blood_alert.png" alt="" />
-      </div>
-    </aside>
 
     <script src="script.js"></script>
   </body>
